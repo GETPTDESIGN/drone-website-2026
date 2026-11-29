@@ -85,17 +85,20 @@ export function Photo({
   caption,
   className = "aspect-[4/3]",
   sizes = "(min-width: 1024px) 33vw, 100vw",
+  position,
 }: {
   src: string;
   alt: string;
   caption?: React.ReactNode;
   className?: string;
   sizes?: string;
+  // Which part of the photo stays in view when the frame crops it, e.g. "top".
+  position?: string;
 }) {
   return (
     <figure>
       <div className={`relative overflow-hidden bg-mist ${className}`}>
-        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" style={position ? { objectPosition: position } : undefined} />
       </div>
       {caption && <figcaption className="mt-2 font-mono text-xs text-muted">{caption}</figcaption>}
     </figure>

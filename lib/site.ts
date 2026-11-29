@@ -6,6 +6,7 @@ export const site = {
   owner: "Patricia Thornham",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ptdesign.net",
   photographyUrl: "https://photo.ptdesign.net",
+  instagram: { handle: "thornagram", url: "https://www.instagram.com/thornagram/" },
   email: "thorn@ptdesign.net" as string | null,
   // Shown only as an image (public/brand/phone-*.png) so scrapers can't read it.
   phoneImage: { dark: "/brand/phone-dark.png", light: "/brand/phone-light.png", width: 356, height: 72 },

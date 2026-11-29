@@ -4,7 +4,7 @@ export type Service = {
   short: string;
   detail: string[];
   mediaFolder: string;
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; position?: string };
 };
 
 export const services: Service[] = [
@@ -53,7 +53,7 @@ export const services: Service[] = [
       "Stills and video of business locations and signs, including billboards and freeway signage.",
     ],
     mediaFolder: "businesses-and-signage",
-    image: { src: "/portfolio/the-blvd-sign-avondale.jpg", alt: "The BLVD monument sign with a digital display in front of apartments in Avondale" },
+    image: { src: "/portfolio/gateway-pavilions-sign-avondale.jpg", alt: "Gateway Pavilions shopping center pylon sign listing Harkins, Ross, DSW and Burlington in Avondale", position: "top" },
   },
   {
     slug: "land-and-lots",
@@ -235,11 +235,11 @@ export const instagramPhotos: { src: string; alt: string }[] = [
 export const dronePhotos: Photo[] = [
   { src: "/drone/road-overpass-construction.jpg", alt: "Aerial view of road and overpass construction with mountains beyond", caption: "Road and overpass construction" },
   { src: "/drone/norterra-construction.jpg", alt: "Aerial view of Norterra with home foundations and framing under construction", caption: "Norterra, construction progress" },
-  { src: "/drone/lakin-park-construction.jpg", alt: "Aerial view of Lakin Park homes under construction beside green fields", caption: "Lakin Park, construction progress" },
+  { src: "/drone/lakin-park-construction-cropped.jpg", alt: "Aerial view of Lakin Park homes under construction beside green fields", caption: "Lakin Park, construction progress" },
   { src: "/drone/canopy-at-sundance.jpg", alt: "Aerial view of a finished community with carport canopies", caption: "Canopy at Sundance" },
   { src: "/drone/construction-intersection.jpg", alt: "Aerial view of a commercial building under construction at an intersection", caption: "Commercial construction" },
-  { src: "/drone/construction-site-trucks.jpg", alt: "Aerial view of a building under construction with trucks on site", caption: "Construction progress" },
-  { src: "/drone/apartment-community.jpg", alt: "Aerial view of an apartment community beside a main road", caption: "Apartment community" },
+  { src: "/drone/commercial-building-construction-cropped.jpg", alt: "Aerial view of a commercial building under construction with the parking lot being graded around it", caption: "Construction progress" },
+  { src: "/drone/apartment-community-cropped.jpg", alt: "Aerial view of a new apartment community at a main intersection, with mountains on the horizon", caption: "Apartment community" },
 ];
 
 export const droneVideos = [

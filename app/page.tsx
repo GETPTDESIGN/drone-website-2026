@@ -135,7 +135,20 @@ export default function Home() {
               </ButtonLink>
             </div>
           </div>
-          <InstagramGrid photos={instagramPhotos} />
+          <div>
+            <InstagramGrid photos={instagramPhotos} />
+            <p className="mt-4 text-right text-sm text-white/70">
+              More on Instagram:{" "}
+              <a
+                href={site.instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-pink hover:underline"
+              >
+                @{site.instagram.handle}
+              </a>
+            </p>
+          </div>
         </div>
       </Section>
 

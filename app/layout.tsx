@@ -64,7 +64,7 @@ const businessJsonLd = {
       itemOffered: { "@type": "Service", name: s.title, description: s.short },
     })),
   },
-  sameAs: [site.photographyUrl],
+  sameAs: [site.photographyUrl, site.instagram.url],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
