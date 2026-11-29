@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import SmartLink from "@/components/SmartLink";
 import { site } from "@/lib/site";
 import { deliverables, steps, type Faq } from "@/lib/content";
 import PhoneImage from "@/components/PhoneImage";
@@ -33,12 +33,12 @@ export function ButtonLink({
     white: "bg-white text-red shadow-lg hover:bg-mist",
   }[variant];
   return (
-    <Link
+    <SmartLink
       href={href}
       className={`inline-flex items-center gap-2 px-6 py-3 text-sm font-bold transition-colors ${styles}`}
     >
       {children}
-    </Link>
+    </SmartLink>
   );
 }
 

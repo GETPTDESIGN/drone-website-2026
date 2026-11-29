@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import SmartLink from "@/components/SmartLink";
 import { nav, site } from "@/lib/site";
 import { ContactValue } from "@/components/ui";
 
@@ -13,9 +13,9 @@ export default function SiteFooter() {
         </p>
         <nav aria-label="Footer" className="flex flex-col gap-2">
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className="w-fit underline-offset-4 hover:text-white hover:underline">
+            <SmartLink key={item.href} href={item.href} className="w-fit underline-offset-4 hover:text-white hover:underline">
               {item.label}
-            </Link>
+            </SmartLink>
           ))}
         </nav>
         <div className="space-y-3">

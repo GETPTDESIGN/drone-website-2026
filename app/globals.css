@@ -26,6 +26,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keeps jumped-to sections from hiding under the sticky 80px header */
+  scroll-padding-top: 5rem;
 }
 
 body {

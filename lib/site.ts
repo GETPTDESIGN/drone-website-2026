@@ -21,11 +21,16 @@ export const site = {
     "Drone photography and aerial video in Phoenix, Arizona by Patricia Thornham, a professional architectural photographer with 15+ years of experience. FAA Part 107 certified since 2017 and fully insured. Aerial photos and video for architects, builders and developers: construction progress, building exteriors, HOA communities, signage, and roofs, land and lots.",
 };
 
+// The home page is one long page; most menu items jump to its sections.
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/drone-services", label: "Drone services" },
-  { href: "/portfolio", label: "Portfolio" },
-  { href: "/about", label: "About" },
+  { href: "/#services", label: "Drone services" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#portfolio", label: "Portfolio" },
+  { href: "/#about", label: "About" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
+
+export const pages = ["/", "/faq", "/contact"];
