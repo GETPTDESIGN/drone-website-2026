@@ -13,11 +13,11 @@ import {
 } from "@/components/ui";
 import { AboutIntro, Credentials, QuoteSection } from "@/components/sections";
 import InstagramGrid from "@/components/InstagramGrid";
+import PriceRangeChart from "@/components/PriceRangeChart";
 import {
   faqs,
   groundPhotos,
   instagramPhotos,
-  marketRanges,
   priceFactors,
   safety,
   services,
@@ -189,26 +189,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <div className="space-y-4 border border-line bg-mist p-6 sm:p-8">
-            <h3 className="text-lg font-bold">Typical Phoenix-area market prices (2026)</h3>
-            <table className="w-full text-left">
-              <tbody className="divide-y divide-line">
-                {marketRanges.map((r) => (
-                  <tr key={r.service}>
-                    <th scope="row" className="py-3 pr-4 font-normal">
-                      {r.service}
-                    </th>
-                    <td className="whitespace-nowrap py-3 text-right font-bold">{r.range}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="text-sm text-muted">
-              These are general ranges from published Phoenix-area prices, shown for reference. They
-              are not my quote. Repeat flights, like monthly construction progress, cost less per
-              visit.
-            </p>
-          </div>
+          <PriceRangeChart />
         </div>
         <div className="mt-16 grid gap-12 border-t border-line pt-12 lg:grid-cols-2">
           <div className="space-y-4">

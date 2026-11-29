@@ -105,9 +105,9 @@ export const priceFactors = [
 
 // Typical Phoenix-area market ranges (2026), compiled from other providers' published prices.
 export const marketRanges = [
-  { service: "Basic aerial photos of a property", range: "$250 – $500" },
-  { service: "Commercial property shoot", range: "$800 – $1,500" },
-  { service: "Construction progress, per visit", range: "$250 – $600" },
+  { service: "Basic aerial photos of a property", min: 250, max: 500 },
+  { service: "Commercial property shoot", min: 800, max: 1500 },
+  { service: "Construction progress, per visit", min: 250, max: 600 },
 ];
 
 export const safety = [
