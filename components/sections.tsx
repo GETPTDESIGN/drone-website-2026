@@ -118,20 +118,19 @@ export function QuoteSection({ id, heading: H = "h2" }: { id?: string; heading?:
 
             <dl className="space-y-3">
               {[
-                ["Email", <ContactValue key="e" kind="email" />],
                 ["Phone", <ContactValue key="p" kind="phone" />],
                 ["Area served", site.areaServed],
                 ["Studio", `${site.city}, Arizona`],
               ].map(([label, value]) => (
                 <div key={String(label)}>
-                  <dt className="font-display text-xs uppercase tracking-[2px] text-[#252930]">{label}</dt>
+                  <dt className="font-display text-xs uppercase tracking-[1px] text-[#252930]">{label}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}
             </dl>
 
             <div className="space-y-2">
-              <h3 className="font-display text-xs uppercase tracking-[2px] text-[#252930]">Helpful to include</h3>
+              <h3 className="font-display text-xs uppercase tracking-[1px] text-[#252930]">Helpful to include</h3>
               <ul className="list-inside list-disc">
                 {helpful.map((h) => (
                   <li key={h}>{h}</li>

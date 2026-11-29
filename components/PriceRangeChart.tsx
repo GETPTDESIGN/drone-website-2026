@@ -33,7 +33,7 @@ export default function PriceRangeChart() {
         <span className="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-pink">
           <DroneIcon className="h-8 w-8 text-pink" />
         </span>
-        <span className="font-display text-sm font-medium uppercase leading-snug tracking-[3px]">
+        <span className="font-display text-sm font-medium uppercase leading-snug tracking-[1.5px]">
           Typical Phoenix-area
           <br />
           market prices (2026)

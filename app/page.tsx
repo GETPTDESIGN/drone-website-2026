@@ -12,6 +12,7 @@ import {
 } from "@/components/ui";
 import { AboutIntro, Credentials, QuoteSection } from "@/components/sections";
 import InstagramGrid from "@/components/InstagramGrid";
+import AerialGallery from "@/components/AerialGallery";
 import PriceRangeChart from "@/components/PriceRangeChart";
 import {
   faqs,
@@ -224,17 +225,7 @@ export default function Home() {
             <Eyebrow light>Portfolio</Eyebrow>
             <h2 className="section-title">Aerial work, seen from above.</h2>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {dronePhotos.map((p, i) => (
-              <div key={p.src} className={i === 0 ? "sm:col-span-2 lg:col-span-3" : ""}>
-                <Photo
-                  {...p}
-                  className={i === 0 ? "aspect-[21/9]" : "aspect-[4/3]"}
-                  sizes={i === 0 ? "(min-width: 1152px) 1104px, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
-                />
-              </div>
-            ))}
-          </div>
+          <AerialGallery photos={dronePhotos} />
 
           <div className="mt-16 space-y-6">
             <h3 className="section-title">Progress videos</h3>

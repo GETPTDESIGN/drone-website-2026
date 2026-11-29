@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { usePhotoViewer } from "@/components/PhotoViewer";
 
 type GridPhoto = { src: string; alt: string };
 
@@ -27,9 +26,6 @@ const MOSAIC = [
 // Grid for Instagram photos. 9 photos use the mixed-shape mosaic above. Otherwise squares:
 // 3 or 5 show one large plus smaller ones, 4 is 2×2, 6–8 are even rows. Tapping a photo opens it larger.
 export default function InstagramGrid({ photos }: { photos: GridPhoto[] }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const [current, setCurrent] = useState(0);
-
   const mosaic = photos.length === MOSAIC.length;
   const items = photos.length >= 3 ? photos.slice(0, mosaic ? 9 : 8) : Array.from({ length: 5 }, () => null);
   const shown = items.filter((p): p is GridPhoto => p !== null);
@@ -41,12 +37,7 @@ export default function InstagramGrid({ photos }: { photos: GridPhoto[] }) {
   const cellSizes = (i: number) =>
     mosaic ? MOSAIC[i].sizes : featureFirst && i === 0 ? "(min-width: 1024px) 25vw, 50vw" : "(min-width: 1024px) 12vw, 25vw";
 
-  const open = (i: number) => {
-    setCurrent(i);
-    dialogRef.current?.showModal();
-  };
-  const close = () => dialogRef.current?.close();
-  const step = (d: number) => setCurrent((c) => (c + d + shown.length) % shown.length);
+  const { open, viewer } = usePhotoViewer(shown);
 
   return (
     <div>
@@ -85,60 +76,7 @@ export default function InstagramGrid({ photos }: { photos: GridPhoto[] }) {
         <p className="mt-3 font-mono text-xs text-white/60">Add 3–8 photos to: website media/instagram</p>
       )}
 
-      {shown.length > 0 && (
-        <dialog
-          ref={dialogRef}
-          aria-label="Photo viewer"
-          onClick={(e) => e.target === e.currentTarget && close()}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowRight") step(1);
-            if (e.key === "ArrowLeft") step(-1);
-          }}
-          className="m-auto max-h-none max-w-none bg-transparent p-0 backdrop:bg-black/85"
-        >
-          <div className="relative">
-            <Image
-              src={shown[current].src}
-              alt={shown[current].alt}
-              width={1440}
-              height={1440}
-              sizes="90vw"
-              className="h-auto max-h-[85vh] w-auto max-w-[92vw]"
-            />
-            <button
-              type="button"
-              onClick={close}
-              aria-label="Close photo"
-              className="absolute right-2 top-2 bg-black/60 p-2 text-white hover:bg-black"
-            >
-              <X size={24} />
-            </button>
-            {shown.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => step(-1)}
-                  aria-label="Previous photo"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 p-2 text-white hover:bg-black"
-                >
-                  <ChevronLeft size={28} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => step(1)}
-                  aria-label="Next photo"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 p-2 text-white hover:bg-black"
-                >
-                  <ChevronRight size={28} />
-                </button>
-              </>
-            )}
-            <p className="absolute bottom-2 left-2 bg-black/60 px-2 py-1 font-mono text-xs text-white">
-              {current + 1} / {shown.length}
-            </p>
-          </div>
-        </dialog>
-      )}
+      {viewer}
     </div>
   );
 }

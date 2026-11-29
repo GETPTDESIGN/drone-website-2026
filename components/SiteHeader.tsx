@@ -66,7 +66,7 @@ export default function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block border-b border-black/10 px-6 py-4 font-display text-sm uppercase tracking-[2px] transition-colors ${
+                  className={`block border-b border-black/10 px-6 py-4 font-display text-sm uppercase tracking-[1px] transition-colors ${
                     active ? "bg-ink text-white" : "text-ink hover:bg-white/70"
                   }`}
                 >
@@ -77,7 +77,7 @@ export default function SiteHeader() {
             <SmartLink
               href="/contact"
               onClick={() => setOpen(false)}
-              className="block bg-red px-6 py-4 font-display text-sm font-bold uppercase tracking-[2px] text-white transition-colors hover:bg-red-dark"
+              className="block bg-red px-6 py-4 font-display text-sm font-bold uppercase tracking-[1px] text-white transition-colors hover:bg-red-dark"
             >
               Request a quote
             </SmartLink>

@@ -34,7 +34,6 @@ const businessJsonLd = {
   logo: `${site.url}/brand/pt-design-logo.png`,
   image: `${site.url}/brand/pt-design-logo.png`,
   description: site.description,
-  ...(site.email ? { email: site.email } : {}),
   address: {
     "@type": "PostalAddress",
     addressLocality: site.city,

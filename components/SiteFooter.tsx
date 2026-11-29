@@ -22,9 +22,6 @@ export default function SiteFooter() {
           <a href={site.photographyUrl} className="block w-fit underline underline-offset-4 hover:text-white">
             Ground-level commercial photography
           </a>
-          <p>
-            <ContactValue kind="email" />
-          </p>
           <p className="opacity-80">
             <ContactValue kind="phone" tone="light" />
           </p>
