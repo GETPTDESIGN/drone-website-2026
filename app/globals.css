@@ -1,86 +1,109 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-gold: #C59B27;
-  --color-brand-gold-hover: #D4AF37;
-  --color-brand-charcoal: #1A1A1D;
-  --color-brand-platinum: #FAFAFC;
-  --color-brand-accent: #8C7853;
+  --color-navy: #0e1033;
+  --color-ink: #15161c;
+  --color-muted: #55576a;
+  --color-mist: #f2f3f7;
+  --color-line: #e2e3ea;
+  --color-red: #c8102e;
+  --color-red-dark: #a50d26;
+  --color-magenta: #d81b6a;
+  --color-sun: #f5b323;
+  --color-header: #eaeaea;
+  --color-footer: #2b2b2b;
+  --color-charcoal: #3d3d3d;
+  --color-pink: #e6105c;
 
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
+  --font-sans: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --font-display: var(--font-roboto), Arial, sans-serif;
+  --font-mono: var(--font-roboto), Arial, sans-serif;
 }
 
 :root {
-  --background: #FAFAFC;
-  --foreground: #1A1A1D;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: #ffffff;
+  color: var(--color-ink);
   overflow-x: hidden;
 }
 
-/* Scrollbar */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #FAFAFC; }
-::-webkit-scrollbar-thumb { background: #E4E4E7; border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: #C59B27; }
-
-/* Video section overlays */
-.video-section {
-  position: relative;
-  isolation: isolate;
-}
-.video-section video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.video-section .video-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-transform: uppercase;
 }
 
-/* HUD animation */
-@keyframes hud-blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+/* Matches "- CREATIVE -" on photo.ptdesign.net */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 5.5px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: #565656;
 }
-.hud-blink { animation: hud-blink 2s ease-in-out infinite; }
 
-/* Smooth scroll */
-html { scroll-behavior: smooth; }
+.text-white .section-title,
+.text-white .page-title {
+  color: inherit;
+}
 
-/* Range input styling */
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 4px;
-  border-radius: 2px;
-  background: #E4E4E7;
-  outline: none;
+.text-white figcaption {
+  color: rgb(255 255 255 / 0.6);
 }
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #C59B27;
-  cursor: pointer;
-  border: 2px solid white;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+
+/* Matches "COMMERCIAL PHOTOGRAPHY" on photo.ptdesign.net */
+.page-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 5px;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: #565656;
 }
-input[type="range"]::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: #C59B27;
-  cursor: pointer;
-  border: 2px solid white;
+
+@media (min-width: 640px) {
+  .page-title {
+    font-size: 2rem;
+    letter-spacing: 10px;
+  }
+}
+
+h1.display {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.placeholder-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #fdecef 0 14px,
+    #fff6f7 14px 28px
+  );
+}
+
+.todo {
+  background: #fdecef;
+  border-bottom: 1.5px dashed var(--color-red);
+  color: var(--color-ink);
+  padding: 0 0.15em;
 }
