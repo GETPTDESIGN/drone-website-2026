@@ -211,6 +211,20 @@ export const faqs: Faq[] = [
 
 export type Photo = { src: string; alt: string; caption: string };
 
+// Photos from instagram.com/thornagram for the "Why a photographer" section.
+// With 9 photos the order maps to the mosaic in components/InstagramGrid.tsx.
+export const instagramPhotos: { src: string; alt: string }[] = [
+  { src: "/instagram/06-palm-tree.jpg", alt: "Black-and-white photo of palm trees in front of a grid facade" }, // large
+  { src: "/instagram/01-spiral.jpg", alt: "Black-and-white photo of a spiral steel stair sculpture against the sky" }, // tall
+  { src: "/instagram/03-glass-building.jpg", alt: "Black-and-white photo looking up at an angular glass and steel building" },
+  { src: "/instagram/04-steel-canopy.jpg", alt: "Black-and-white photo of a steel canopy and balcony railings" },
+  { src: "/instagram/02-freeway.jpg", alt: "Black-and-white photo of curving freeway overpasses" }, // wide
+  { src: "/instagram/07-container-boxes.jpg", alt: "Black-and-white photo of a building with boxy window modules" },
+  { src: "/instagram/05-fin-facade.jpg", alt: "Black-and-white photo of a building facade with tall vertical fins" }, // tall
+  { src: "/instagram/08-stairs.jpg", alt: "Black-and-white photo of a steel staircase seen from below" },
+  { src: "/instagram/09-stacked-containers.jpg", alt: "Black-and-white photo of a corrugated metal building with a canopy, like stacked containers" }, // wide
+];
+
 export const groundPhotos: Photo[] = [
   { src: "/portfolio/OK-0313-WEB.jpg", alt: "Optima Kierland residential tower against a blue sky", caption: "Optima Kierland, Scottsdale" },
   { src: "/portfolio/T3-pano-NEW2020.jpg", alt: "Phoenix Sky Harbor terminal exterior", caption: "Phoenix Sky Harbor, Terminal 3" },

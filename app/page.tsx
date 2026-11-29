@@ -12,9 +12,11 @@ import {
   TrustStrip,
 } from "@/components/ui";
 import { AboutIntro, Credentials, QuoteSection } from "@/components/sections";
+import InstagramGrid from "@/components/InstagramGrid";
 import {
   faqs,
   groundPhotos,
+  instagramPhotos,
   marketRanges,
   priceFactors,
   safety,
@@ -133,13 +135,7 @@ export default function Home() {
               </ButtonLink>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div className="col-span-2">
-              <Photo {...groundPhotos[0]} className="aspect-[16/9]" sizes="(min-width: 1024px) 50vw, 100vw" />
-            </div>
-            <Photo {...groundPhotos[1]} sizes="(min-width: 1024px) 25vw, 50vw" />
-            <Photo {...groundPhotos[2]} sizes="(min-width: 1024px) 25vw, 50vw" />
-          </div>
+          <InstagramGrid photos={instagramPhotos} />
         </div>
       </Section>
 
