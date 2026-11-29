@@ -4,6 +4,7 @@ export type Service = {
   short: string;
   detail: string[];
   mediaFolder: string;
+  image?: { src: string; alt: string };
 };
 
 export const services: Service[] = [
@@ -18,6 +19,7 @@ export const services: Service[] = [
       "Repeat flights cost less per visit than one-off shoots, and repeat flights near an airport are easier to get FAA approval for.",
     ],
     mediaFolder: "construction-progress",
+    image: { src: "/drone/norterra-cropped.jpg", alt: "Aerial view of house framing and concrete pads under construction at Norterra" },
   },
   {
     slug: "property-exteriors",
@@ -29,6 +31,7 @@ export const services: Service[] = [
       "I can pair the aerials with ground-level exterior and interior photos in the same visit.",
     ],
     mediaFolder: "property-exteriors",
+    image: { src: "/drone/hotel-exterior.jpg", alt: "Aerial view of a hotel next to an apartment community" },
   },
   {
     slug: "hoa-communities",
@@ -39,6 +42,7 @@ export const services: Service[] = [
       "Overview photos of finished communities for builders, developers and HOA boards, including pools, parks, entrances and landscaping.",
     ],
     mediaFolder: "finished-communities",
+    image: { src: "/drone/sundance-cropped.jpg", alt: "Aerial view of the Sundance clubhouse, pool and homes with mountains beyond" },
   },
   {
     slug: "businesses-and-signage",
@@ -49,16 +53,18 @@ export const services: Service[] = [
       "Stills and video of business locations and signs, including billboards and freeway signage.",
     ],
     mediaFolder: "businesses-and-signage",
+    image: { src: "/portfolio/the-blvd-sign-avondale.jpg", alt: "The BLVD monument sign with a digital display in front of apartments in Avondale" },
   },
   {
-    slug: "roofs-and-land",
-    title: "Roofs, land and lots",
+    slug: "land-and-lots",
+    title: "Land and lots",
     short:
-      "Clear overhead views of roofs, vacant land and lots before, during or after a project.",
+      "Clear overhead views of vacant land and lots before, during or after a project.",
     detail: [
-      "Overhead and angled views of roofs, vacant land and lots. Useful for planning, marketing land for sale or showing a finished roof.",
+      "Overhead and angled views of vacant land and lots. Useful for site planning, marketing land for sale and showing a lot's size and surroundings.",
     ],
-    mediaFolder: "roofs-and-land",
+    mediaFolder: "land-and-lots",
+    image: { src: "/drone/graded-pad-mountains.jpg", alt: "Aerial view of a graded commercial lot with mountains on the horizon" },
   },
 ];
 
@@ -149,7 +155,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "What drone photography and video services do you offer?",
-    a: "Construction progress, property and building exteriors, HOA and residential communities, businesses and signage, and roofs, land and lots. I work mainly with architects, builders and developers. I shoot both aerial photos and aerial video, and I can add ground-level architectural photography in the same visit.",
+    a: "Construction progress, property and building exteriors, HOA and residential communities, businesses and signage, and land and lots. I work mainly with architects, builders and developers. I shoot both aerial photos and aerial video, and I can add ground-level architectural photography in the same visit.",
   },
   {
     q: "Do you offer construction progress photography?",
@@ -225,14 +231,34 @@ export const instagramPhotos: { src: string; alt: string }[] = [
   { src: "/instagram/09-stacked-containers.jpg", alt: "Black-and-white photo of a corrugated metal building with a canopy, like stacked containers" }, // wide
 ];
 
+// Aerial projects in the Portfolio section. The first is shown wide.
+export const dronePhotos: Photo[] = [
+  { src: "/drone/road-overpass-construction.jpg", alt: "Aerial view of road and overpass construction with mountains beyond", caption: "Road and overpass construction" },
+  { src: "/drone/norterra-construction.jpg", alt: "Aerial view of Norterra with home foundations and framing under construction", caption: "Norterra, construction progress" },
+  { src: "/drone/lakin-park-construction.jpg", alt: "Aerial view of Lakin Park homes under construction beside green fields", caption: "Lakin Park, construction progress" },
+  { src: "/drone/canopy-at-sundance.jpg", alt: "Aerial view of a finished community with carport canopies", caption: "Canopy at Sundance" },
+  { src: "/drone/construction-intersection.jpg", alt: "Aerial view of a commercial building under construction at an intersection", caption: "Commercial construction" },
+  { src: "/drone/construction-site-trucks.jpg", alt: "Aerial view of a building under construction with trucks on site", caption: "Construction progress" },
+  { src: "/drone/apartment-community.jpg", alt: "Aerial view of an apartment community beside a main road", caption: "Apartment community" },
+];
+
+export const droneVideos = [
+  { src: "/video/sundance-overview.mp4", poster: "/video/sundance-overview-poster.jpg", title: "Sundance", note: "Community overview, March 15, 2026" },
+  { src: "/video/lakin-park-progress.mp4", poster: "/video/lakin-park-progress-poster.jpg", title: "Lakin Park", note: "Construction progress, February 15, 2026" },
+  { src: "/video/norterra-progress.mp4", poster: "/video/norterra-progress-poster.jpg", title: "Norterra", note: "Construction progress, March 15, 2026" },
+];
+
 export const groundPhotos: Photo[] = [
+  { src: "/portfolio/harkins-theatres-avondale.jpg", alt: "Harkins Theatres exterior lit up at night", caption: "Harkins Theatres, Avondale" },
   { src: "/portfolio/OK-0313-WEB.jpg", alt: "Optima Kierland residential tower against a blue sky", caption: "Optima Kierland, Scottsdale" },
+  { src: "/portfolio/we-ko-pa-lobby.jpg", alt: "We-Ko-Pa Casino Resort lobby with a blue terrazzo floor", caption: "We-Ko-Pa Casino Resort" },
+  { src: "/portfolio/better-buzz-avondale.jpg", alt: "Better Buzz Coffee drive-through at dusk", caption: "Better Buzz Coffee, Avondale" },
   { src: "/portfolio/T3-pano-NEW2020.jpg", alt: "Phoenix Sky Harbor terminal exterior", caption: "Phoenix Sky Harbor, Terminal 3" },
+  { src: "/portfolio/desert-diamond-casino.jpg", alt: "Casino gaming floor under colorful ceiling lighting", caption: "Desert Diamond Casino" },
+  { src: "/portfolio/the-district-kitchen.jpg", alt: "Apartment clubhouse kitchen with pendant lights", caption: "The District, clubhouse kitchen" },
+  { src: "/portfolio/restaurant-dusk-avondale.jpg", alt: "Restaurant exterior at dusk with a flag", caption: "Restaurant exterior, Avondale" },
+  { src: "/portfolio/phoenix-library.jpg", alt: "Library reading room with skylights", caption: "Phoenix Public Library" },
   { src: "/portfolio/HS-0318.jpg", alt: "High Street at dusk with string lights over the street", caption: "High Street, Phoenix" },
-  { src: "/portfolio/FTMD_WEB.jpg", alt: "We-Ko-Pa Casino Resort lobby with mosaic floor", caption: "We-Ko-Pa Casino Resort" },
-  { src: "/portfolio/BBPL_WEB.jpg", alt: "Library reading room with skylights", caption: "Phoenix Public Library" },
-  { src: "/portfolio/WATERBUR.webp", alt: "Whataburger restaurant exterior at twilight", caption: "Whataburger, twilight exterior" },
-  { src: "/portfolio/GCU_JCC9SM.jpg", alt: "Jerry Colangelo Museum building exterior", caption: "Jerry Colangelo Museum, GCU" },
-  { src: "/portfolio/LR-19903FINAL.jpg", alt: "Custom home kitchen with dark wood cabinets", caption: "Custom home kitchen" },
-  { src: "/portfolio/TR-12108_HRS_VER2020.jpg", alt: "Restaurant dining room and bar", caption: "Trilogy at Vistancia restaurant" },
+  { src: "/portfolio/retail-signage-avondale.jpg", alt: "Shopping center pylon sign with store names", caption: "Retail signage, Avondale" },
+  { src: "/portfolio/construction-stills.jpg", alt: "Construction worker operating a floor grinder inside a building", caption: "Construction stills" },
 ];

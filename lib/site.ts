@@ -18,7 +18,7 @@ export const site = {
   yearsPhotographing: "15+",
   equipment: ["DJI Mavic 4 Pro", "DJI Air 3S"],
   description:
-    "Drone photography and aerial video in Phoenix, Arizona by Patricia Thornham, a professional architectural photographer with 15+ years of experience. FAA Part 107 certified since 2017 and fully insured. Aerial photos and video for architects, builders and developers: construction progress, building exteriors, HOA communities, signage, and roofs, land and lots.",
+    "Drone photography and aerial video in Phoenix, Arizona by Patricia Thornham, a professional architectural photographer with 15+ years of experience. FAA Part 107 certified since 2017 and fully insured. Aerial photos and video for architects, builders and developers: construction progress, building exteriors, HOA communities, signage, and land and lots.",
 };
 
 // The home page is one long page; most menu items jump to its sections.

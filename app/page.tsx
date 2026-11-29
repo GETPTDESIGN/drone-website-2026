@@ -8,7 +8,6 @@ import {
   Photo,
   Section,
   Steps,
-  Todo,
   TrustStrip,
 } from "@/components/ui";
 import { AboutIntro, Credentials, QuoteSection } from "@/components/sections";
@@ -16,6 +15,8 @@ import InstagramGrid from "@/components/InstagramGrid";
 import PriceRangeChart from "@/components/PriceRangeChart";
 import {
   faqs,
+  dronePhotos,
+  droneVideos,
   groundPhotos,
   instagramPhotos,
   priceFactors,
@@ -35,11 +36,6 @@ const homeFaqs = faqs.filter((f) =>
   ].includes(f.q),
 );
 
-const droneProjects = [
-  { label: "Construction progress series", folder: "construction-progress", video: false },
-  { label: "Finished community overview", folder: "finished-communities", video: false },
-  { label: "Edited 2-minute aerial video", folder: "video", video: true },
-];
 
 export default function Home() {
   return (
@@ -101,7 +97,11 @@ export default function Home() {
               id={s.slug}
               className={`grid items-center gap-8 lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}
             >
-              <MediaSlot label={`${s.title} example`} folder={s.mediaFolder} className="aspect-[16/10]" />
+              {s.image ? (
+                <Photo {...s.image} className="aspect-[16/10]" sizes="(min-width: 1024px) 50vw, 100vw" />
+              ) : (
+                <MediaSlot label={`${s.title} example`} folder={s.mediaFolder} className="aspect-[16/10]" />
+              )}
               <div className="space-y-4">
                 <h3 className="section-title">{s.title}</h3>
                 {s.detail.map((p) => (
@@ -211,23 +211,39 @@ export default function Home() {
             <Eyebrow light>Portfolio</Eyebrow>
             <h2 className="section-title">Aerial work, seen from above.</h2>
           </div>
-          <div className="grid gap-8 md:grid-cols-2">
-            {droneProjects.map((p, i) => (
-              <article key={p.label} className={i === 0 ? "md:col-span-2" : ""}>
-                <MediaSlot
-                  label={p.label}
-                  folder={p.folder}
-                  video={p.video}
-                  className={i === 0 ? "aspect-[21/9]" : "aspect-[16/10]"}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {dronePhotos.map((p, i) => (
+              <div key={p.src} className={i === 0 ? "sm:col-span-2 lg:col-span-3" : ""}>
+                <Photo
+                  {...p}
+                  className={i === 0 ? "aspect-[21/9]" : "aspect-[4/3]"}
+                  sizes={i === 0 ? "(min-width: 1152px) 1104px, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
                 />
-                <h3 className="mt-4 text-lg font-bold">
-                  <Todo>Project name</Todo>
-                </h3>
-                <p className="mt-1 text-sm text-white/70">
-                  <Todo>Type, city, and one or two sentences about what you shot and why</Todo>
-                </p>
-              </article>
+              </div>
             ))}
+          </div>
+
+          <div className="mt-16 space-y-6">
+            <h3 className="section-title">Progress videos</h3>
+            <div className="grid gap-6 md:grid-cols-3">
+              {droneVideos.map((v) => (
+                <figure key={v.src}>
+                  <video
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={v.poster}
+                    className="aspect-video w-full bg-black object-cover"
+                  >
+                    <source src={v.src} type="video/mp4" />
+                  </video>
+                  <figcaption className="mt-2">
+                    <span className="block font-bold">{v.title}</span>
+                    <span className="text-sm text-white/60">{v.note}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </Section>
 
