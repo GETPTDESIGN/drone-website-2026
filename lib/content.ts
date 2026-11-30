@@ -215,7 +215,7 @@ export const faqs: Faq[] = [
   },
 ];
 
-export type Photo = { src: string; alt: string; caption: string };
+export type Photo = { src: string; alt: string; caption: string; position?: string };
 
 // Photos from instagram.com/thornagram for the "Why a photographer" section.
 // With 9 photos the order maps to the mosaic in components/InstagramGrid.tsx.
@@ -248,17 +248,19 @@ export const droneVideos = [
   { src: "/video/norterra-progress.mp4", poster: "/video/norterra-progress-poster.jpg", title: "Norterra", note: "Construction progress, March 15, 2026" },
 ];
 
-export const groundPhotos: Photo[] = [
-  { src: "/portfolio/harkins-theatres-avondale.jpg", alt: "Harkins Theatres exterior lit up at night", caption: "Harkins Theatres, Avondale" },
-  { src: "/portfolio/OK-0313-WEB.jpg", alt: "Optima Kierland residential tower against a blue sky", caption: "Optima Kierland, Scottsdale" },
-  { src: "/portfolio/we-ko-pa-lobby.jpg", alt: "We-Ko-Pa Casino Resort lobby with a blue terrazzo floor", caption: "We-Ko-Pa Casino Resort" },
+// Order maps to the staggered mosaic in components/PortfolioMosaic.tsx (A..L). Captions are not shown.
+// `null` = empty spot shown as a striped placeholder.
+export const groundPhotos: (Photo | null)[] = [
+  { src: "/portfolio/high-street-car.jpg", alt: "Sports car driving down High Street at dusk under string lights, with the High Street banner", caption: "High Street, Phoenix", position: "100% center" },
   { src: "/portfolio/better-buzz-avondale.jpg", alt: "Better Buzz Coffee drive-through at dusk", caption: "Better Buzz Coffee, Avondale" },
-  { src: "/portfolio/T3-pano-NEW2020.jpg", alt: "Phoenix Sky Harbor terminal exterior", caption: "Phoenix Sky Harbor, Terminal 3" },
+  { src: "/portfolio/library-blue-floor.jpg", alt: "Bright library with a curved service desk, sculpted white ceiling and a blue terrazzo floor", caption: "Public library", position: "center 70%" },
+  { src: "/portfolio/blvd-sculpture-avondale.jpg", alt: "Bright blue BLVD letter sculpture with a red heart beside a fountain and palm trees", caption: "The BLVD, Avondale", position: "40% center" },
   { src: "/portfolio/desert-diamond-casino.jpg", alt: "Casino gaming floor under colorful ceiling lighting", caption: "Desert Diamond Casino" },
-  { src: "/portfolio/the-district-kitchen.jpg", alt: "Apartment clubhouse kitchen with pendant lights", caption: "The District, clubhouse kitchen" },
+  { src: "/portfolio/sky-harbor-rental-car-center.jpg", alt: "Airport station with a curved white roof and a plane flying overhead against a bright blue sky", caption: "Phoenix Sky Harbor", position: "25% center" },
+  { src: "/portfolio/terrazzo-floor-mosaic.jpg", alt: "Colorful terrazzo floor with a large red, yellow and green flower pattern in a glass station", caption: "Terrazzo floor art", position: "0% center" },
+  { src: "/portfolio/OK-0313-WEB.jpg", alt: "Optima Kierland residential tower against a blue sky", caption: "Optima Kierland, Scottsdale" },
+  { src: "/portfolio/ftmd-web-lobby.jpg", alt: "We-Ko-Pa Casino Resort lobby with a terrazzo floor medallion, carved columns and chandeliers", caption: "We-Ko-Pa Casino Resort", position: "75% center" },
   { src: "/portfolio/restaurant-dusk-avondale.jpg", alt: "Restaurant exterior at dusk with a flag", caption: "Restaurant exterior, Avondale" },
-  { src: "/portfolio/phoenix-library.jpg", alt: "Library reading room with skylights", caption: "Phoenix Public Library" },
-  { src: "/portfolio/HS-0318.jpg", alt: "High Street at dusk with string lights over the street", caption: "High Street, Phoenix" },
-  { src: "/portfolio/retail-signage-avondale.jpg", alt: "Shopping center pylon sign with store names", caption: "Retail signage, Avondale" },
-  { src: "/portfolio/construction-stills.jpg", alt: "Construction worker operating a floor grinder inside a building", caption: "Construction stills" },
+  { src: "/portfolio/harkins-theatres-avondale.jpg", alt: "Harkins Theatres exterior lit up at night", caption: "Harkins Theatres, Avondale" },
+  { src: "/portfolio/phoenix-childrens-avondale.jpg", alt: "Phoenix Children's medical building entrance at dusk with desert landscaping", caption: "Phoenix Children's, Avondale" },
 ];

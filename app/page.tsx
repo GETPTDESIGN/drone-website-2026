@@ -13,6 +13,7 @@ import {
 import { AboutIntro, Credentials, QuoteSection } from "@/components/sections";
 import InstagramGrid from "@/components/InstagramGrid";
 import AerialGallery from "@/components/AerialGallery";
+import PortfolioMosaic from "@/components/PortfolioMosaic";
 import PriceRangeChart from "@/components/PriceRangeChart";
 import {
   faqs,
@@ -74,8 +75,8 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-3">
               <ButtonLink href="/#quote">Request a quote →</ButtonLink>
-              <ButtonLink href="/#services" variant="outline">
-                See drone services
+              <ButtonLink href="/#how-it-works" variant="outline">
+                See how it works
               </ButtonLink>
             </div>
             <TrustStrip light />
@@ -261,11 +262,7 @@ export default function Home() {
               </a>
             </p>
           </div>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {groundPhotos.map((p) => (
-              <Photo key={p.src} {...p} />
-            ))}
-          </div>
+          <PortfolioMosaic photos={groundPhotos} />
         </Section>
       </div>
 

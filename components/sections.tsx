@@ -63,7 +63,6 @@ export function Credentials() {
         <Photo
           src="/brand/credentials-drone-air3s.jpg"
           alt="Illustration of a DJI Air 3S drone over a Phoenix construction site at sunset"
-          caption="Illustration"
           className="aspect-[4/3]"
           sizes="(min-width: 1024px) 50vw, 100vw"
         />
