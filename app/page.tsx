@@ -44,7 +44,7 @@ export default function Home() {
     <>
       <section className="relative isolate overflow-hidden bg-navy text-white">
         <Image
-          src="/hero/phoenix-sunset-ai-3.jpg"
+          src="/hero/phoenix-flythrough-poster.jpg"
           alt="Aerial view of downtown Phoenix at dusk"
           fill
           preload
@@ -57,11 +57,11 @@ export default function Home() {
           loop
           playsInline
           preload="metadata"
-          poster="/hero/phoenix-sunset-ai-3.jpg"
+          poster="/hero/phoenix-flythrough-poster.jpg"
           aria-hidden
           className="absolute inset-0 -z-20 h-full w-full object-cover motion-reduce:hidden"
         >
-          <source src="/hero/phoenix-flythrough.mp4" type="video/mp4" />
+          <source src="/hero/phoenix-flythrough-v2.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/80 to-navy/10" />
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
